@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дневная сводка · На Краю Земли</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{background:#f6f5ee;color:#173f35;margin:0;font:16px "Segoe UI",sans-serif}
+main{width:min(1100px,92%);margin:auto}
+header,form,section{display:flex;align-items:center;gap:12px}
+header{height:88px;font: bold 23px Georgia,serif}
+small{margin-left:auto;font:14px "Segoe UI",sans-serif;color:#536c62}
+article{background:#163f35;border-radius:22px;position:relative;overflow:hidden;padding:38px;color:#fffbee}
+article svg{position:absolute;right:0;bottom:0;height:100%}
+h1,h2{font:normal clamp(32px,4vw,48px) Georgia,serif;margin:0 0 25px;position:relative}
+form{position:relative;gap:8px}
+input,button{padding:10px 14px;border:0;border-radius:9px;font:600 16px "Segoe UI",sans-serif;color:#173f35;background:#fffdf6;cursor:pointer;height:44px}
+button{background:#ffbc76}
+button:hover{background:#ffce99}
+section{margin:20px 0 36px}
+section div,aside{background:white;border:1px solid #dedfd6;border-radius:16px;overflow:auto}
+section div{flex:1;padding:22px 26px;color:#50645c}
+strong{display:block;color:#173f35;font:normal 48px Georgia;margin-top:8px}
+h2{font-size:29px;margin:0 0 16px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+td,th{padding:19px 22px;border-bottom:1px solid #eeeee7}
+th{background:#efefe6;font-size:14px;color:#586b61;font-weight:600}
+tr:last-child td{border:none}
+.badge{background:#eff1ed;padding:5px 12px;border-radius:20px;font-size:14px}
+[data-status="Есть оплата"]{background:#dbf1df;color:#17613b}
+[data-status="Отменена"]{background:#fbe5da;color:#993f20}
+p{color:#607469;font-size:14px;margin-bottom:40px}
+@media(max-width:900px){article svg{opacity:.32}section div{padding:14px}}
+@media(max-width:650px){article{padding:22px 15px}header{font-size:18px}small{font-size:12px}section{display:grid;gap:7px}section div{display:flex;justify-content:space-between;align-items:center}strong{font-size:28px;margin:0}input,button{padding:8px}article svg{right:-85px}}
+
+[data-status="Учтён"]{background:#dbf1df;color:#17613b}
+td,th{padding:16px}
+footer{padding:22px;background:#e8ede3;border-radius:16px;margin:26px 0 42px;line-height:1.9}
+footer b{display:block}
+details{margin-top:12px;border-top:1px solid #cdd7cb;padding-top:12px}
+summary{cursor:pointer;font-weight:600}
+</style>
+<main>
+<header><svg width="40" height="40" viewBox="0 0 40 40"><circle cx="27" cy="11" r="7" fill="#ec994d"/><path d="M1 34L17 6 34 34H24L17 21 10 34Z" fill="#184436"/></svg>На Краю Земли<small>Москва · UTC+3</small></header>
+<article>
+<svg viewBox="0 0 540 200" aria-hidden="true">
+<defs><path id="pine" d="M0 0l-10 28h5l-11 24h7l-14 27h20v11h6V79h20L9 52h7L5 28h5Z"/></defs>
+<circle cx="359" cy="81" r="52" fill="#ffbc76"/>
+<path fill="#608b74" d="M40 200L210 74 264 113 312 85 364 127 490 40 540 90V200Z"/>
+<path fill="#396957" d="M0 200L152 109 326 166 480 92 540 104V200Z"/>
+<path fill="#0c302b" d="M0 200Q130 158 284 175T550 136V200Z"/>
+<g fill="#0c302b"><use href="#pine" transform="translate(463 42) scale(1.45)"/><use href="#pine" x="416" y="94"/><use href="#pine" transform="translate(516 4) scale(1.8)"/><use href="#pine" x="183" y="105"/><use href="#pine" transform="translate(131 134) scale(.7)"/></g>
+<path d="M220 180L279 88H337L404 180Z" fill="#102f29"/>
+<path d="M236 178L279 111 323 178Z" fill="#ffc47d" stroke="#f8e5bb" stroke-width="4"/>
+<path d="M279 111V180M248 157H310" stroke="#173f35" stroke-width="5"/>
+</svg>
+<h1>Дневная сводка</h1>
+<form><input aria-label="Дата отчёта" type="date" name="date" value="$day" required><button>Показать</button></form>
+</article>
+<section>
+<div>Уникальные заявки<strong>$leads</strong></div>
+<div>Первые предоплаты<strong>$payments</strong></div>
+<div>Проданные домо-ночи<strong>$nights</strong></div>
+</section>
+<h2>Заявки за день</h2>
+<aside><table>
+<thead><tr><th>Время</th><th>Источник</th><th>ID заявки</th><th>Визит</th><th>Связь с визитом</th><th>Бронь</th><th>Статус брони</th></tr></thead>
+<tbody>$rows</tbody></table></aside>
+<p>В таблице показаны текущие статусы броней по заявкам выбранного дня. Продажи учитываются в день первой оплаты.</p>
+<h2>Платежи за день</h2>
+<aside><table>
+<thead><tr><th>Время</th><th>Платёж</th><th>Бронь</th><th>Тип</th><th>Продано ночей</th><th>Вклад в сводку</th></tr></thead>
+<tbody>$history</tbody></table></aside>
+<footer>
+<b>Последний успешный импорт</b>$stats
+<details open><summary>Несвязанные события по всей базе · $total</summary>
+Заявки без ожидаемого визита · $visits<br>Брони без заявки · $orphan_bookings<br>
+Платежи без брони · $orphan_payments<br>Отмены без брони · $cancellations</details>
+</footer>
+</main></html>

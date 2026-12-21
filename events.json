@@ -1,0 +1,13 @@
+[
+  {"type":"lead", "at":"2026-06-15T10:00:00+03:00", "source":"vk:1", "lead_id":"42"},
+  {"type":"lead", "at":"2026-06-15T10:00:00+03:00", "source":"vk:1", "lead_id":"42"},
+  {"type":"lead", "at":"2026-06-15T10:05:00+03:00", "source":"vk:2", "lead_id":"42"},
+  {"type":"lead", "at":"2026-06-15T10:10:00+03:00", "source":"site", "lead_id":"F1", "visit_id":"V1"},
+  {"type":"visit", "at":"2026-06-15T10:08:00+03:00", "visit_id":"V1"},
+  {"type":"booking", "at":"2026-06-15T10:30:00+03:00", "booking_id":"B1", "source":"vk:1", "lead_id":"42", "nights":2},
+  {"type":"payment", "at":"2026-06-15T11:00:00+03:00", "payment_id":"P1", "booking_id":"B1"},
+  {"type":"payment", "at":"2026-06-15T11:00:00+03:00", "payment_id":"P1", "booking_id":"B1"},
+  {"type":"booking", "at":"2026-06-15T11:15:00+03:00", "booking_id":"B2", "source":"vk:2", "lead_id":"42", "nights":1},
+  {"type":"cancellation", "at":"2026-06-15T11:30:00+03:00", "booking_id":"B2"},
+  {"type":"payment", "at":"2026-06-15T15:00:00+03:00", "payment_id":"P2", "booking_id":"B1"}
+]
